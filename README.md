@@ -56,7 +56,21 @@ When a firm discloses its climate transition risk in more detail, does it get mo
 
 ## Tools
 
-R (`pdftools`, `quanteda`, `stm`, `tidytext`, `MASS::polr`, `margins`, `ggeffects`, `plm`, `pglm`, `brant`, `stargazer`) and Bloomberg Terminal.
+R (`pdftools`, `quanteda`, `stm`, `tidytext`, `MASS::polr`, `ggeffects`, `sandwich`, `lmtest`; optionally `erer`, `margins`, `brant`, `stargazer`) and Bloomberg Terminal.
+
+## Reproducing the analysis
+
+1. Open `Sustainability_Disclosure_Codes.Rproj`, so that paths are relative to the repository root.
+2. Run `code/01_text_mining_trdi.R`. It rebuilds `data/trdi_panel_df.xlsx` from the report PDFs. You can skip this step, because the output is already included.
+3. Run `code/02_regression_analysis.R`. It needs `data/credit_rating_esg_data.xlsx`. The script runs from start to finish in this order:
+   - descriptives
+   - Spearman correlations
+   - baseline ordered logit
+   - marginal effects
+   - predicted probabilities
+   - robustness checks: TRDI in levels, ordered probit, binary logit and probit with HC3 errors, pillar-level and sector-interaction models
+
+   It saves figures to `figures/` and tables to `output/`. The steps that use optional packages are skipped if those packages aren't installed.
 
 ## Contact
 
