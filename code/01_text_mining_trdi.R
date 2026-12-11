@@ -228,6 +228,9 @@ for (company_path in company_folders) {
 }
 
 
+# Standardise company names (local folder was named "Iberbrola")
+trdi_panel_df$Company <- dplyr::recode(trdi_panel_df$Company, "Iberbrola" = "Iberdrola")
+
 library(writexl)
 write_xlsx(trdi_panel_df, "data/trdi_panel_df.xlsx")
 
